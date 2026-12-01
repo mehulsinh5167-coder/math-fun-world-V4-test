@@ -1,5 +1,4 @@
-
-const historyKey='math-v2-history';
+const historyKey='math-v41-history';
 let history={};try{history=JSON.parse(localStorage.getItem(historyKey)||'{}')||{}}catch(e){}
-function signature(q,k){let p=q.p;if(k===2||k===4){let a=p.match(/\d+/g);if(a&&a.length===2)p=a.map(Number).sort((a,b)=>a-b).join(k===2?'+':'×')}return p+'|'+q.v}
-function fresh(k){let bucket=g+':'+k, old=new Set(history[bucket]||[]), candidate, key;for(let i=0;i<400;i++){candidate=make(k);key=signature(candidate,k);if(!old.has(key)&&!seen.has(key))break;candidate=null}if(!candidate){for(let i=0;i<400;i++){candidate=make(k);key=signature(candidate,k);if(!seen.has(key))break;candidate=null}if(!candidate){candidate=make(k);key=signature(candidate,k)}old.clear()}old.add(key);seen.add(key);history[bucket]=[...old];try{localStorage.setItem(historyKey,JSON.stringify(history))}catch(e){}return candidate}
+function signature(q,k){if(q.order)return q.p+'|'+q.order.join(',');let p=q.p;if(k===2||k===4){let a=p.match(/\d+/g);if(a&&a.length===2)p=a.map(Number).sort((a,b)=>a-b).join(k===2?'+':'×')}return p+'|'+q.v}
+function fresh(k){let bucket=g+':'+k, old=history[bucket]||[], recent=new Set(old), candidates=new Map();for(let i=0;i<500;i++){let c=make(k),key=signature(c,k);candidates.set(key,c);if(!recent.has(key)&&!seen.has(key))break}let entries=[...candidates];let pick=entries.find(([key])=>!recent.has(key)&&!seen.has(key))||entries.find(([key])=>!seen.has(key)&&!recent.has(key));if(!pick){entries.sort((a,b)=>Number(seen.has(a[0]))-Number(seen.has(b[0]))||old.indexOf(a[0])-old.indexOf(b[0]));pick=entries[0]}let [key,c]=pick;seen.add(key);history[bucket]=[...old.filter(x=>x!==key),key].slice(-500);try{localStorage.setItem(historyKey,JSON.stringify(history))}catch(e){}return c}

@@ -1,1 +1,3 @@
 Version 4.0 preview. Upload all files to a separate test repository first; index.html must be at root. After testing, replace files in the existing repository to preserve its URL. Keep v3 backup. Gujarati speech requires an installed Gujarati browser voice. Local report and history are per browser. Finite question pools repeat. New generators: extra.js; reporting and tap ordering: learning.js. Offline requires HTTPS and successful service worker caching. No student names collected.
+
+Version 4.1: recent question rotation, expanded selected generators, speech status and error handling. Gujarati speech still requires device support; no MP3 fallback included.
