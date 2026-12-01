@@ -1,0 +1,1 @@
+3.0: classroom mode, alternating teams, fullscreen, 8 additional topics, PWA manifest and offline cache. Existing history key retained.
