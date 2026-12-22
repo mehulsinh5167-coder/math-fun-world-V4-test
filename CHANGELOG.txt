@@ -1,1 +1,1 @@
-4.2: bundled experimental Gujarati synthetic audio, Web Audio playback, cancellation on question change, cache update. Retains 4.1 question generators and history.
+4.3: removed audio, expanded question templates, bounded option generation and history search, updated offline cache, corrected ambiguous fraction and factor questions. Device testing pending.
